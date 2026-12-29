@@ -100,3 +100,7 @@ python3 bench.py
 
 MIT licence. Built after reading the paper above; corrections from the
 authors or anyone else are welcome as issues.
+
+## Source paper
+
+[Recoverable Context Compression for Long-Horizon LLM Agents](https://arxiv.org/abs/2612.12493) — Sungyeon Kim, Kevin Cheang, Murali Krishna Ramanathan, Anoop Deoras, arXiv:2612.12493. See [PAPER.md](PAPER.md). Clean-room build; simplifications stated above.
