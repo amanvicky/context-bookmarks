@@ -1,0 +1,14 @@
+name: Bug report
+description: Something compressed wrong, or a pointer didn't resolve
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Redact secrets from any trajectory you paste. A minimal synthetic repro is best.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
