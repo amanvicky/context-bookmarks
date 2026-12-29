@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>context-bookmarks — recoverable context compression for LLM agents</title>
+<meta name="description" content="Compress an LLM agent's context with typed pointers instead of lossy summaries. Click a pointer, get the original back verbatim.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>context-bookmarks</h1>
+  <p>Agent context over budget? Replace tool outputs with typed pointers,
+     keep the originals, load any of them back verbatim.
+     Based on <a href="https://arxiv.org/abs/2612.12493">Context Bookmarking (arXiv:2612.12493)</a>.</p>
+</header>
+
+<section class="controls">
+  <label>Token budget
+    <input type="range" id="budget" min="200" max="6000" step="100" value="1200">
+    <output id="budgetOut">1200</output> tok
+  </label>
+  <button id="sample">Load sample trajectory</button>
+  <span id="stats" role="status"></span>
+</section>
+
+<main>
+  <section>
+    <h2>Trajectory (JSON array of {role, content, name?, kind?})</h2>
+    <textarea id="input" rows="18" spellcheck="false"></textarea>
+    <button id="run">Compress</button>
+    <p class="err" id="err"></p>
+  </section>
+  <section>
+    <h2>Compressed — click a pointer to load the original</h2>
+    <div id="output"></div>
+    <h3 id="loadedTitle" hidden>Loaded verbatim</h3>
+    <pre id="loaded" hidden></pre>
+  </section>
+</main>
+<footer>Token counts are a chars/4 estimate. Everything runs in your browser; nothing is uploaded.</footer>
+<script src="app.js"></script>
+</body>
+</html>
